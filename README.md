@@ -10,6 +10,10 @@ Production-ready Next.js 16 starter with Tailwind CSS v4, TypeScript, Vitest, an
 - **lucide-react** — icon library
 - **Vitest** — unit testing
 - **Playwright** — E2E testing
+- **Husky** — Git hooks
+- **lint-staged** — run Prettier only on staged files
+- **commitlint** — enforce conventional commit format
+- **Prettier** — code formatting
 
 ## Getting started
 
@@ -17,11 +21,14 @@ Production-ready Next.js 16 starter with Tailwind CSS v4, TypeScript, Vitest, an
 # 1. Install dependencies
 pnpm install
 
-# 2. Configure environment
+# 2. Initialize Husky hooks (run once after cloning)
+pnpm prepare
+
+# 3. Configure environment
 cp .env.example .env.local
 # Edit NEXT_PUBLIC_API_URL and other vars
 
-# 3. Start dev server
+# 4. Start dev server
 pnpm dev
 ```
 
@@ -36,6 +43,23 @@ src/
     ├── page.tsx      # Home page
     └── globals.css   # Tailwind import + global styles
 ```
+
+## Git hooks
+
+| Hook          | What it does                                     |
+| ------------- | ------------------------------------------------ |
+| `pre-commit`  | Runs `lint-staged` (Prettier on staged files)    |
+| `commit-msg`  | Validates commit message format (commitlint)     |
+
+### Commit message format
+
+Follows [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<type>(<scope>): <description>
+```
+
+Allowed types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `perf`, `style`, `ci`, `build`, `revert`
 
 ## Tailwind v4
 
@@ -69,3 +93,4 @@ To add custom tokens, use `@theme` in `globals.css`:
 | `pnpm test`           | Run unit tests               |
 | `pnpm test:e2e`       | Run Playwright E2E tests     |
 | `pnpm test:coverage`  | Run tests with coverage      |
+| `pnpm prepare`        | Install Husky hooks          |
